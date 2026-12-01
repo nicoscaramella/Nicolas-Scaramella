@@ -10,6 +10,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+from .. import db
 from . import servicio
 
 HTML = """<!doctype html>
@@ -93,6 +94,24 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 return self._enviar(200, servicio.listar(filtro))
             except Exception as exc:  # base caída
+                return self._enviar(503, {"error": str(exc)})
+        if ruta.path == "/api/pasos":
+            q = parse_qs(ruta.query)
+            try:
+                return self._enviar(
+                    200,
+                    db.pasos_recientes(
+                        limite=int(q.get("limite", ["100"])[0]),
+                        nota_id=q.get("nota", [None])[0],
+                        tarea=q.get("tarea", [None])[0],
+                    ),
+                )
+            except Exception as exc:  # base caída
+                return self._enviar(503, {"error": str(exc)})
+        if ruta.path == "/api/pasos/resumen":
+            try:
+                return self._enviar(200, db.pasos_resumen())
+            except Exception as exc:
                 return self._enviar(503, {"error": str(exc)})
         partes = ruta.path.strip("/").split("/")
         if len(partes) == 3 and partes[:2] == ["api", "ordenes"]:

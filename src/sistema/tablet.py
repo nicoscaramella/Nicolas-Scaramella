@@ -215,6 +215,8 @@ def _observacion(variable: str, valor: float | None, actual: str | None) -> str 
 
 
 def _set(filas: list[dict], tag: str, variable: str, valor: float | None, unidad: str | None) -> None:
+    if variable == "presion_diferencial" and unidad is None:
+        unidad = "kg/cm2"
     for fila in filas:
         if fila.get("tag") == tag and fila.get("variable") == variable:
             fila["valor"] = valor
@@ -275,6 +277,7 @@ def aplicar_correcciones(filas: list[dict], respuesta: str, parser: Parser) -> l
         if any(
             f.get("tag") == tag and f.get("variable") == variable
             and _mismo_valor(f.get("valor"), nuevo)
+            and (unidad is None or f.get("unidad") == unidad)
             for f in filas
         ):
             continue
@@ -288,6 +291,23 @@ def aplicar_correcciones(filas: list[dict], respuesta: str, parser: Parser) -> l
         fila["valor"] = nuevo
         fila["unidad"] = unidad or fila.get("unidad")
         fila["observacion"] = _observacion(variable, nuevo, fila.get("observacion"))
+
+    # "No, la uno estaba en ciento quince kilos." (sin el "no en" final).
+    for m in re.finditer(
+        r"(?:^|no[,.]?\s+)(?P<nombre>[a-z ]+?) estaba en (?P<nuevo>[^.;]+?)(?:\.|$)", t
+    ):
+        nuevo_txt = m.group("nuevo")
+        if " no en " in nuevo_txt:
+            continue  # ya lo resolvió el patrón anterior
+        tag = _tag_de(m.group("nombre"), parser)
+        if not tag:
+            continue
+        nuevo = _numero_de(nuevo_txt)
+        unidad = parse_unidad(nuevo_txt)
+        variable = _variable_por_unidad(tag, unidad, parser)
+        if nuevo is None or not variable:
+            continue
+        _set(filas, tag, variable, nuevo, unidad)
 
     # "Lo de la dos es en kilos, no en psi."
     for m in re.finditer(r"lo de (?P<nombre>[a-z ]+?) es en (?P<unidad>[a-z/]+),? no en (?P<vieja>[a-z/]+?)(?:\.|$)", t):

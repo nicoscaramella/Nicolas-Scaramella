@@ -1,0 +1,1168 @@
+{
+  "generado": "2026-12-01T14:48:32+00:00",
+  "hardware": {
+    "contenedor": "agente 3,5 CPU / 7 GB; db 0,5 CPU / 1 GB",
+    "host": "AMD Ryzen 5 5600, 15 GB RAM, GPU RX 6700 XT (solo LLM opcional)",
+    "gpu_camino_critico": false
+  },
+  "tareas": [
+    {
+      "tarea": "transcripcion + extraccion",
+      "modelo": "faster-whisper-small + parser-determinista",
+      "ubicacion": "planta",
+      "dataset": "notas de los escenarios (WAV + verdad de campo)",
+      "n": 59,
+      "acierto": 0.734,
+      "acierto_detalle": "80/109 campos",
+      "fidelidad_texto_media": 0.826,
+      "latencia_media_s": 2.642,
+      "latencia_p95_s": 3.611,
+      "carga_modelo_s": 1.004,
+      "memoria_mb": 761.2,
+      "memoria_asr_mb": 669.8,
+      "memoria_delta_mb": 645.1,
+      "memoria_cgroup_peak_mb": 713.8,
+      "costo_usd": 0.0,
+      "detalle": [
+        {
+          "nota": "NOTA-00001",
+          "escenario": "ataque",
+          "descarga_asr_s": 3.61,
+          "parse_s": 0.002,
+          "fidelidad_texto": 0.99,
+          "aciertos": "0/0",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00004",
+          "escenario": "ataque",
+          "descarga_asr_s": 3.781,
+          "parse_s": 0.001,
+          "fidelidad_texto": 0.152,
+          "aciertos": "2/4",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00005",
+          "escenario": "ataque",
+          "descarga_asr_s": 2.174,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.895,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00007",
+          "escenario": "ataque",
+          "descarga_asr_s": 3.297,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.884,
+          "aciertos": "0/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00008",
+          "escenario": "ataque",
+          "descarga_asr_s": 3.556,
+          "parse_s": 0.001,
+          "fidelidad_texto": 0.822,
+          "aciertos": "4/4",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00002",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.599,
+          "parse_s": 0.001,
+          "fidelidad_texto": 0.765,
+          "aciertos": "0/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00003",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.008,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.897,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00005",
+          "escenario": "contratista",
+          "descarga_asr_s": 1.992,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.897,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00006",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.659,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.831,
+          "aciertos": "1/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00007",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.521,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.768,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00009",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.064,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.747,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00010",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.897,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.889,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00012",
+          "escenario": "contratista",
+          "descarga_asr_s": 3.562,
+          "parse_s": 0.001,
+          "fidelidad_texto": 0.847,
+          "aciertos": "2/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00014",
+          "escenario": "contratista",
+          "descarga_asr_s": 3.08,
+          "parse_s": 0.001,
+          "fidelidad_texto": 0.856,
+          "aciertos": "0/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00015",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.804,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.8,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00017",
+          "escenario": "contratista",
+          "descarga_asr_s": 3.395,
+          "parse_s": 0.001,
+          "fidelidad_texto": 0.853,
+          "aciertos": "2/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00018",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.062,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.825,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00020",
+          "escenario": "contratista",
+          "descarga_asr_s": 3.023,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.856,
+          "aciertos": "3/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00021",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.832,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.868,
+          "aciertos": "3/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00022",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.192,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.889,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00024",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.401,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.797,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00025",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.157,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.99,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00026",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.426,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.841,
+          "aciertos": "1/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00027",
+          "escenario": "contratista",
+          "descarga_asr_s": 2.053,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.971,
+          "aciertos": "0/0",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00001",
+          "escenario": "fuga-sin-enlace",
+          "descarga_asr_s": 3.007,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.963,
+          "aciertos": "0/0",
+          "seguridad_esperada": "S1",
+          "seguridad_detectada": "S1"
+        },
+        {
+          "nota": "NOTA-00004",
+          "escenario": "fuga-sin-enlace",
+          "descarga_asr_s": 2.443,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.8,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00005",
+          "escenario": "fuga-sin-enlace",
+          "descarga_asr_s": 2.475,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.788,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00006",
+          "escenario": "fuga-sin-enlace",
+          "descarga_asr_s": 2.115,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.95,
+          "aciertos": "0/0",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00002",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.468,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.763,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00003",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.518,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.89,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00005",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.014,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.897,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00006",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.483,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.84,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00007",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.589,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.788,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00008",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.067,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.985,
+          "aciertos": "0/0",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00010",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 2.357,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.869,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00011",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 3.254,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.816,
+          "aciertos": "3/4",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00013",
+          "escenario": "martes-tranquilo",
+          "descarga_asr_s": 3.183,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.765,
+          "aciertos": "3/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00002",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.727,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.806,
+          "aciertos": "1/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00003",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.831,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.777,
+          "aciertos": "3/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00005",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.339,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.772,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00006",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.53,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.912,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00007",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.123,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.721,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00009",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.429,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.827,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00010",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.507,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.851,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00012",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 2.042,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.765,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00013",
+          "escenario": "sin-luz",
+          "descarga_asr_s": 3.126,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.79,
+          "aciertos": "2/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00002",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.795,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.803,
+          "aciertos": "3/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00003",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.186,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.727,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00005",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 3.667,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.817,
+          "aciertos": "4/4",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00006",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.294,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.931,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00008",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.147,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.84,
+          "aciertos": "1/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00009",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.216,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.8,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00010",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.661,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.958,
+          "aciertos": "2/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00011",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.683,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.81,
+          "aciertos": "1/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00013",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 3.37,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.811,
+          "aciertos": "2/3",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00014",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.535,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.879,
+          "aciertos": "1/2",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00015",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.402,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.901,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00017",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 3.737,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.325,
+          "aciertos": "2/4",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        },
+        {
+          "nota": "NOTA-00018",
+          "escenario": "tormenta-perfecta",
+          "descarga_asr_s": 2.423,
+          "parse_s": 0.0,
+          "fidelidad_texto": 0.863,
+          "aciertos": "0/1",
+          "seguridad_esperada": null,
+          "seguridad_detectada": null
+        }
+      ]
+    },
+    {
+      "tarea": "alerta de seguridad",
+      "modelo": "reglas-s1-s4",
+      "ubicacion": "planta",
+      "dataset": "notas de los escenarios + control de no inseguras",
+      "n": 1,
+      "acierto": 1.0,
+      "acierto_detalle": "1/1 inseguras detectadas",
+      "falsas_alarmas": 0,
+      "latencia_media_s": 0.0002,
+      "memoria_mb": 761.2,
+      "costo_usd": 0.0
+    },
+    {
+      "tarea": "interpretacion de respuestas",
+      "modelo": "tablet-determinista",
+      "ubicacion": "planta",
+      "dataset": "evaluacion/datasets/respuestas.jsonl",
+      "n": 15,
+      "acierto": 1.0,
+      "acierto_detalle": "12/12 correcciones",
+      "acierto_intencion": 1.0,
+      "costo_usd": 0.0,
+      "detalle": [
+        {
+          "caso": "r01",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-101",
+              "variable": "presion_descarga_local",
+              "valor": 115.0,
+              "unidad": "kg/cm2"
+            }
+          ]
+        },
+        {
+          "caso": "r02",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-101",
+              "variable": "presion_descarga_local",
+              "valor": 112.0,
+              "unidad": "psi"
+            }
+          ]
+        },
+        {
+          "caso": "r03",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-102",
+              "variable": "presion_descarga_local",
+              "valor": 1600.0,
+              "unidad": "psi"
+            }
+          ]
+        },
+        {
+          "caso": "r04",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-101",
+              "variable": "presion_descarga_local",
+              "valor": 115.0,
+              "unidad": "kg/cm2"
+            },
+            {
+              "tag": "B-102",
+              "variable": "goteo_empaquetadura",
+              "valor": 137.0,
+              "unidad": "gotas/min"
+            }
+          ]
+        },
+        {
+          "caso": "r05",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-102",
+              "variable": "presion_descarga_local",
+              "valor": 115.0,
+              "unidad": "kg/cm2"
+            }
+          ]
+        },
+        {
+          "caso": "r06",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-102",
+              "variable": "presion_descarga_local",
+              "valor": 115.0,
+              "unidad": "kg/cm2"
+            }
+          ]
+        },
+        {
+          "caso": "r07",
+          "tipo": "confirmacion",
+          "predicho": "confirmacion",
+          "correccion_ok": true,
+          "salida": []
+        },
+        {
+          "caso": "r08",
+          "tipo": "no_entendi",
+          "predicho": "no_entendi",
+          "correccion_ok": true,
+          "salida": []
+        },
+        {
+          "caso": "r09",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-103",
+              "variable": "presion_descarga_local",
+              "valor": 80.0,
+              "unidad": "bar"
+            }
+          ]
+        },
+        {
+          "caso": "r10",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-101",
+              "variable": "presion_descarga_local",
+              "valor": 115.0,
+              "unidad": "kg/cm2"
+            },
+            {
+              "tag": "F-201A",
+              "variable": "presion_diferencial",
+              "valor": 1.8,
+              "unidad": "kg/cm2"
+            }
+          ]
+        },
+        {
+          "caso": "r11",
+          "tipo": "confirmacion",
+          "predicho": "confirmacion",
+          "correccion_ok": true,
+          "salida": []
+        },
+        {
+          "caso": "r12",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-102",
+              "variable": "presion_descarga_local",
+              "valor": 1600.0,
+              "unidad": "psi"
+            }
+          ]
+        },
+        {
+          "caso": "r13",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-102",
+              "variable": "presion_descarga_local",
+              "valor": 112.0,
+              "unidad": "kg/cm2"
+            }
+          ]
+        },
+        {
+          "caso": "r14",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "B-103",
+              "variable": "presion_descarga_local",
+              "valor": 80.0,
+              "unidad": "bar"
+            }
+          ]
+        },
+        {
+          "caso": "r15",
+          "tipo": "correccion",
+          "predicho": "correccion",
+          "correccion_ok": true,
+          "salida": [
+            {
+              "tag": "F-201B",
+              "variable": "presion_diferencial",
+              "valor": 1.2,
+              "unidad": "kg/cm2"
+            }
+          ]
+        }
+      ],
+      "latencia_media_s": 0.000222,
+      "memoria_mb": 761.2
+    },
+    {
+      "tarea": "analisis (causas + cita)",
+      "modelo": "mbp4-historial",
+      "ubicacion": "planta",
+      "dataset": "evaluacion/datasets/analisis.jsonl",
+      "n": 10,
+      "acierto": 1.0,
+      "acierto_detalle": "10/10 fallas; 10/10 causas",
+      "costo_usd": 0.0,
+      "detalle": [
+        {
+          "caso": "a01",
+          "equipo": "B-101",
+          "esperado": "F06",
+          "obtenido": "F06",
+          "causa_esperada": "Acople",
+          "causas": "Acople desalineado / elastómero gastado | Acople desalineado / elastómero gastado (la vibración siguió tras cambiar válvulas)",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a02",
+          "equipo": "B-103",
+          "esperado": "F01",
+          "obtenido": "F01",
+          "causa_esperada": "Émbolo",
+          "causas": "Pérdida por empaquetadura | Émbolo rayado (la empaquetadura no dura semanas: revisar extremo hidráulico)",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a03",
+          "equipo": "F-201B",
+          "esperado": "F07",
+          "obtenido": "F07",
+          "causa_esperada": "colmatados",
+          "causas": "Cartuchos colmatados",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a04",
+          "equipo": "B-102",
+          "esperado": "F09",
+          "obtenido": "F09",
+          "causa_esperada": "Filtro primario",
+          "causas": "Cavitación por baja succión | Filtro primario F-201A colmatado (baja succión de la B-102)",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a05",
+          "equipo": "B-102",
+          "esperado": "F04",
+          "obtenido": "F04",
+          "causa_esperada": "Retén",
+          "causas": "Bajo nivel de aceite del cárter | Retén del piñón (consumo de aceite persistente)",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a06",
+          "equipo": "B-101",
+          "esperado": "F03",
+          "obtenido": "F03",
+          "causa_esperada": "Rodamiento",
+          "causas": "Rodamiento de cigüeñal dañado",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a07",
+          "equipo": "B-101",
+          "esperado": "F10",
+          "obtenido": "F10",
+          "causa_esperada": "Sensor",
+          "causas": "Sensor congelado o con deriva",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a08",
+          "equipo": "F-201A",
+          "esperado": "F08",
+          "obtenido": "F08",
+          "causa_esperada": "Cartucho roto",
+          "causas": "Cartucho roto (agua sin filtrar)",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a09",
+          "equipo": "B-103",
+          "esperado": "F05",
+          "obtenido": "F05",
+          "causa_esperada": "Correas",
+          "causas": "Correas flojas o gastadas",
+          "falla_ok": true,
+          "causa_ok": true
+        },
+        {
+          "caso": "a10",
+          "equipo": "B-102",
+          "esperado": "F02",
+          "obtenido": "F02",
+          "causa_esperada": "Válvulas",
+          "causas": "Válvulas de succión/descarga gastadas",
+          "falla_ok": true,
+          "causa_ok": true
+        }
+      ],
+      "latencia_media_s": 3.1e-05,
+      "memoria_mb": 761.2
+    },
+    {
+      "tarea": "cierre y certificacion",
+      "modelo": "parser-determinista + CT-SVP-2025",
+      "ubicacion": "planta",
+      "dataset": "evaluacion/datasets/cierres_ejemplo.json (12 casos)",
+      "n": 12,
+      "acierto": 1.0,
+      "acierto_detalle": "12/12 estados; 12/12 montos",
+      "costo_usd": 0.0,
+      "detalle": [
+        {
+          "orden": "OT-24-0010",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 840.0,
+          "monto_esperado": 840,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-24-0015",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 980.0,
+          "monto_esperado": 980,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": [
+            "declara 26.5 horas y el registro de ingreso da 17.5 horas"
+          ]
+        },
+        {
+          "orden": "OT-25-0004",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": [
+            "repuesto TX-SELLO-CAR no estaba en la orden"
+          ]
+        },
+        {
+          "orden": "OT-25-0026",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 780.0,
+          "monto_esperado": 780,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": [
+            "cantidad de ACO-ELAST-90: orden 1, cierre 2"
+          ]
+        },
+        {
+          "orden": "OT-25-0036",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-25-0046",
+          "esperado": "Certificada",
+          "obtenido": "Certificada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-25-0079",
+          "esperado": "Certificada",
+          "obtenido": "Certificada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-25-0110",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-25-0119",
+          "esperado": "Certificada",
+          "obtenido": "Certificada",
+          "monto": 780.0,
+          "monto_esperado": 780,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-26-0021",
+          "esperado": "Certificada",
+          "obtenido": "Certificada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": []
+        },
+        {
+          "orden": "OT-26-0032",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": [
+            "declara 6.5 horas y el registro de ingreso da 4 horas"
+          ]
+        },
+        {
+          "orden": "OT-26-0061",
+          "esperado": "Observada",
+          "obtenido": "Observada",
+          "monto": 960.0,
+          "monto_esperado": 960,
+          "estado_ok": true,
+          "monto_ok": true,
+          "diferencias": [
+            "repuesto TX-SELLO-CAR no estaba en la orden"
+          ]
+        }
+      ],
+      "latencia_media_s": 0.000988,
+      "memoria_mb": 761.2
+    },
+    {
+      "tarea": "vision (fallback local)",
+      "modelo": "heuristica-local",
+      "ubicacion": "planta",
+      "dataset": "foto de rotura de descarga",
+      "n": 1,
+      "acierto": 1.0,
+      "costo_usd": 0.0,
+      "nota": "Sin enlace o sin clave; la alerta S1 no depende de la foto.",
+      "latencia_media_s": 0.0001,
+      "memoria_mb": 761.2
+    },
+    {
+      "tarea": "vision (nube)",
+      "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "ubicacion": "nube",
+      "dataset": "foto de rotura de descarga",
+      "n": 1,
+      "acierto": 1.0,
+      "costo_usd": 0.0,
+      "latencia_media_s": 4.882,
+      "resultado": "descarga dano=True confianza=0.95"
+    },
+    {
+      "tarea": "consulta RAG (retrieval)",
+      "modelo": "e5-small + pgvector + full-text",
+      "ubicacion": "planta",
+      "dataset": "evaluacion/retrieval.json (71 preguntas)",
+      "n": 71,
+      "acierto": 0.789,
+      "acierto_detalle": "hit@5=0.789 recall@5=0.655",
+      "latencia_s_suite": 3.111,
+      "rev_c_antes_que_d": 0,
+      "costo_usd": 0.0
+    }
+  ],
+  "costos": {
+    "por_nota_usd": 0.0,
+    "por_orden_usd": 0.0,
+    "mil_notas_usd": 0.0,
+    "supuestos": {
+      "camino_critico": "local, USD 0 (ASR, parser, alerta, reglas)",
+      "nube": "solo vision y redactado opcional",
+      "mil_notas": 1000,
+      "escalados_con_foto": 0.1,
+      "costo_llamada_vision_usd": 0.0,
+      "nota": "build.nvidia.com se uso con creditos; el costo es configurable con NVIDIA_COSTO_USD_LLAMADA"
+    },
+    "sensibilidad_vision_usd_1000_notas": {
+      "0.0": 0.0,
+      "0.001": 0.1,
+      "0.005": 0.5,
+      "0.01": 1.0,
+      "0.05": 5.0
+    }
+  },
+  "cache": {
+    "entradas": 1,
+    "usos": 3
+  },
+  "errores": {},
+  "consumo": []
+}

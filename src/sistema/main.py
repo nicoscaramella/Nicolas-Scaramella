@@ -30,6 +30,7 @@ from .publicacion import Publicador
 from .rag.buscar import RAG
 from .rag.indexar import asegurar_indice
 from .seguridad import detectar_seguridad, texto_alerta
+from . import registro, router
 from .vision.proveedor import Proveedor as VisionProveedor
 
 log = logging.getLogger(__name__)
@@ -231,8 +232,21 @@ def procesar_escalado(
     except Exception:
         log.warning("No se pudo leer el estado de bombas para %s; decisión conservadora", equipo)
         bombas = None
+    ruta_analisis = router.ruta("analisis")
+    nota_id = (evento.get("nota_ids") or [None])[0]
     try:
-        orden = analisis.procesar(ev, publicador(), bombas=bombas)
+        with registro.medir_paso(
+            "analisis",
+            modelo=ruta_analisis.modelo,
+            ubicacion=ruta_analisis.ubicacion,
+            tool="analisis.procesar",
+            argumentos={"equipo": equipo, "resumen": (evento.get("resumen") or "")[:200]},
+            nota_id=nota_id,
+        ) as paso:
+            orden = analisis.procesar(ev, publicador(), bombas=bombas)
+            paso["resultado"] = (
+                f"orden {orden.get('id')} {orden.get('estado')}" if orden else "sin orden"
+            )
         if orden:
             log.info("Orden %s para %s: %s", orden.get("id"), equipo, orden.get("estado"))
     except Exception:
@@ -362,8 +376,18 @@ def procesar_nota(nota: dict) -> None:
 
     texto = ""
     if audio:
+        ruta_asr = router.ruta("transcripcion")
         try:
-            texto = asr().transcribir(audio)
+            with registro.medir_paso(
+                "transcripcion",
+                modelo=ruta_asr.modelo,
+                ubicacion=ruta_asr.ubicacion,
+                tool="faster-whisper",
+                argumentos={"audio_bytes": len(audio)},
+                nota_id=nota_id,
+            ) as paso:
+                texto = asr().transcribir(audio)
+                paso["resultado"] = f"{len(texto)} caracteres"
         except Exception:
             log.exception("Falló la transcripción de %s", nota_id)
     pasos += 1
@@ -394,7 +418,16 @@ def procesar_nota(nota: dict) -> None:
         db.actualizar_parte(nota_id, estado="cortado")
         return
 
-    codigo = detectar_seguridad(texto, nota.get("fotos"))
+    ruta_alerta = router.ruta("alerta")
+    with registro.medir_paso(
+        "alerta",
+        modelo=ruta_alerta.modelo,
+        ubicacion=ruta_alerta.ubicacion,
+        tool="seguridad.detectar_seguridad",
+        nota_id=nota_id,
+    ) as paso_alerta:
+        codigo = detectar_seguridad(texto, nota.get("fotos"))
+        paso_alerta["resultado"] = codigo or "sin condicion"
     if codigo:
         if not codigo_foto:
             publicar_alerta(nota_id, codigo, texto, nota["ts"])
@@ -403,7 +436,16 @@ def procesar_nota(nota: dict) -> None:
         generar_orden_seguridad(nota_id, codigo, texto, nota)
         return
 
-    resultado = PARSER.parse(texto, nota.get("fotos"))
+    ruta_parse = router.ruta("extraccion")
+    with registro.medir_paso(
+        "extraccion",
+        modelo=ruta_parse.modelo,
+        ubicacion=ruta_parse.ubicacion,
+        tool="parser.parse",
+        nota_id=nota_id,
+    ) as paso_parse:
+        resultado = PARSER.parse(texto, nota.get("fotos"))
+        paso_parse["resultado"] = f"{len(resultado.filas())} filas"
     pasos += 1
     if pasos > settings.max_pasos:
         log.error("Presupuesto de pasos agotado en la nota %s", nota_id)
@@ -543,10 +585,22 @@ def procesar_cierre(cierre: dict) -> None:
         )
         return
     log.info("Cierre %s: %s", cierre.get("id"), texto[:200])
+    ruta_cierre = router.ruta("cierre")
     try:
-        orden, parte, diferencias = cierre_mod.procesar(
-            publicador(), nota=cierre, texto=texto
-        )
+        with registro.medir_paso(
+            "cierre",
+            modelo=ruta_cierre.modelo,
+            ubicacion=ruta_cierre.ubicacion,
+            tool="cierre.procesar",
+            argumentos={"orden_id": cierre.get("orden_id")},
+            orden_id=cierre.get("orden_id"),
+        ) as paso:
+            orden, parte, diferencias = cierre_mod.procesar(
+                publicador(), nota=cierre, texto=texto
+            )
+            paso["resultado"] = (
+                f"diferencias={len(diferencias)}" if diferencias else "sin diferencias"
+            )
         log.info(
             "Cierre %s procesado; orden %s; diferencias: %s",
             cierre.get("id"), (orden or {}).get("id"), diferencias or "ninguna",
@@ -666,6 +720,11 @@ def heartbeat_loop() -> None:
             # y el latido lo muestra; al volver se reintenta en orden.
             publicador().enlace_ok = enlace
             publicar_estado()
+            log.info(
+                "Latido enlace_ok=%s pendientes=%s",
+                publicador().enlace_ok,
+                db.pendientes_count(),
+            )
             publicador().publicar("sistema/metricas", metricas_payload())
             publicador().reintentar()
         except Exception:

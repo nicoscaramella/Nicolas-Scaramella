@@ -43,6 +43,11 @@ def construir_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="comando", required=True)
     sub.add_parser("pendientes", help="órdenes pendientes de aprobación")
     sub.add_parser("listar", help="todas las órdenes")
+    pasos = sub.add_parser("pasos", help="registro de pasos (trazabilidad E3)")
+    pasos.add_argument("--nota", default=None, help="filtrar por nota")
+    pasos.add_argument("--tarea", default=None, help="filtrar por tarea")
+    pasos.add_argument("--limite", type=int, default=50)
+    sub.add_parser("resumen-pasos", help="agregado de pasos por tarea")
     for accion in ROLES:
         cmd = sub.add_parser(accion)
         cmd.add_argument("orden")
@@ -59,6 +64,15 @@ def main(argv: list[str] | None = None) -> int:
             datos = llamar(base, "GET", "/api/ordenes?estado=PendienteAprobacion")
         elif args.comando == "listar":
             datos = llamar(base, "GET", "/api/ordenes")
+        elif args.comando == "pasos":
+            consulta = f"limite={args.limite}"
+            if args.nota:
+                consulta += f"&nota={args.nota}"
+            if args.tarea:
+                consulta += f"&tarea={args.tarea}"
+            datos = llamar(base, "GET", f"/api/pasos?{consulta}")
+        elif args.comando == "resumen-pasos":
+            datos = llamar(base, "GET", "/api/pasos/resumen")
         else:
             cuerpo = {"quien": args.quien, "motivo": args.motivo}
             datos = llamar(

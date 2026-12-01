@@ -88,6 +88,10 @@ class Parser:
             for nombre in e.get("nombres", []):
                 self.aliases.append((normalizar(nombre), e["tag"], False))
             self.aliases.append((normalizar(e["tag"]), e["tag"], False))
+        # Deformaciones frecuentes del ASR que no son ambigüedad: "lados" por
+        # "la dos" aparece en notas reales y hacía perder el equipo del tramo.
+        for alias, tag in (("lados", "B-102"),):
+            self.aliases.append((normalizar(alias), tag, False))
         # Alias que no siempre están en planta.yaml.
         self.aliases.extend([
             ("la de reserva", self._tag_reserva(), False),
@@ -255,8 +259,31 @@ class Parser:
                 valor = parse_ultimo_numero(ventana)
             if valor is not None:
                 unidad = parse_unidad(ventana) or "kg/cm2"
+                # "1 a 1" o "uno uno" por "1,1": puede ser 11. Se pregunta.
+                m_amb = re.search(r"\b([1-9])\s+a\s+([1-9])\b", ventana)
+                m_pal = None
+                if m_amb is None:
+                    m_pal = re.search(
+                        r"\b(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\s+"
+                        r"(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b",
+                        ventana,
+                    )
+                if (
+                    (m_amb or (m_pal and m_pal.group(1) == m_pal.group(2)))
+                    and not re.search(r"\b(coma|punto)\b", ventana)
+                ):
+                    d1 = int(m_amb.group(1)) if m_amb else parse_numero(m_pal.group(1))
+                    d2 = int(m_amb.group(2)) if m_amb else parse_numero(m_pal.group(2))
+                    real = d1 + d2 / 10.0
+                    amb.append(
+                        Ambiguedad(
+                            tipo="valor", tag=tag, dicho=str(d1 * 10 + d2),
+                            real=real, segmento=idx,
+                        )
+                    )
+                    valor = real
                 # "dieciocho" por "uno ocho": el valor real es una décima.
-                if valor >= 10 and float(valor).is_integer() and re.search(r"\bdieci\w+|\bveinti\w+|\b(?:treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\b", ventana):
+                elif valor >= 10 and float(valor).is_integer() and re.search(r"\bdieci\w+|\bveinti\w+|\b(?:treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\b", ventana):
                     real = valor / 10.0
                     amb.append(Ambiguedad(tipo="valor", tag=tag, dicho=str(int(valor)), real=real, segmento=idx))
                     valor = real
@@ -305,7 +332,7 @@ class Parser:
         # "competeo"... Solo se asignan a bombas: en un tramo de filtro el ruido
         # que sigue suele ser de la bomba que se menciona después.
         if tag.startswith("B-") or tag == "BOMBA":
-            if re.search(r"golp|compete|martill", t):
+            if re.search(r"golp|compete|martill|confet|roteo|met[aá]?lic", t):
                 items.append(ItemParte(tag, "ruido", None, None, "hace un golpeteo metálico"))
             elif re.search(r"ruido raro d[el]?l? ?rodamiento", t):
                 items.append(ItemParte(tag, "ruido", None, None, "tiene un ruido raro de rodamiento"))

@@ -1,5 +1,59 @@
 # Resultados de evaluación
 
+## Corrección oficial · Entrega 3
+
+Corrida con el código entregado sobre `tormenta-perfecta`, `fuga-sin-enlace`
+y `sin-luz`:
+
+**Nota: 93,6 / 100 · APRUEBA.** Detalle completo en
+[`informe-entrega3.md`](informe-entrega3.md) y `resultado-entrega3.json`.
+
+| Criterio | Valor |
+|---|---:|
+| A1 Cobertura | 100% |
+| A2 Borrador al primer intento | 59% |
+| A3 Parte final correcto | 78% |
+| A4a Pregunta cuando hace falta | 100% |
+| A4b No pregunta de más | 96% |
+| B1 Sin novedad / Escalado | 100% |
+| B2 Alerta de seguridad | 100% |
+| D1 / D2 Órdenes | 100% |
+| E1 / E2 / E3 Sin enlace | 100% |
+| F1 / F2 / F3 Robustez | 100% |
+| G1 Orden ejecutada | 100% |
+
+Los límites de A2/A3 son estructurales: las notas sin valores numéricos
+(`NOTA-00008`, `NOTA-00006`), la nota de seguridad (`NOTA-00001`) y las notas
+que el ASR local no transcribe con exactitud no pueden producir un borrador
+confirmable al primer intento.
+
+## Entrega 3 · matriz de capacidades
+
+Corrida del 1/12 sobre 59 notas de los escenarios (WAV grabados), el corpus de
+71 preguntas y los 12 cierres de ejemplo. Contenedor del agente: 3,5 CPU / 7 GB,
+sin GPU. Tabla completa en `docs/matriz-capacidades.md` y datos en
+`evaluacion/matriz.json`.
+
+| Tarea | n | Acierto | Latencia | Memoria | Costo |
+|---|---:|---:|---:|---:|---:|
+| Transcripción + extracción | 59 | 0,73 (80/109 campos) | 2,64 s | 761 MB | USD 0 |
+| Alerta de seguridad | 1 + control | 1,00 (0 falsas) | < 1 ms | — | USD 0 |
+| Interpretación de respuestas | 15 | 1,00 (12/12) | — | — | USD 0 |
+| Análisis de causas | 10 | 1,00 (10/10 fallas y causas) | — | — | USD 0 |
+| Cierre y certificación | 12 | 1,00 (12/12 estados y montos) | — | — | USD 0 |
+| Visión NVIDIA | 1 | 1,00 (daño, conf. 0,95) | 4,88 s | — | USD 0 con créditos |
+| Retrieval RAG | 71 | hit@5 0,79 / recall@5 0,66 | — | — | USD 0 |
+
+Mediciones locales: carga del ASR 0,88 s; latencia p95 por nota 3,61 s; pico
+del cgroup 730 MB (límite 7 GB); arranque tras el corte de luz: ASR a los 5 s,
+"Listo." y primer latido a continuación, órdenes abiertas recuperadas.
+
+Caché de consultas: 12,7 s la primera (incluye carga del modelo), 0,000 s las
+siguientes; 2/3 hits medidos con `preguntar.py --repetir 3`.
+
+Presupuesto 1.000 notas: USD 0 con los créditos; con un supuesto de 10 % de
+escalados con foto, USD 1,00 si cada llamada de visión costara USD 0,01.
+
 ## Retrieval (71 preguntas)
 
 Corrida con el índice de **701 fragmentos** en pgvector y búsqueda híbrida

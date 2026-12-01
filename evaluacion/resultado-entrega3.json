@@ -1,0 +1,579 @@
+{
+  "alumno": "Nicolas Scaramella",
+  "nota": 93.6,
+  "aprueba": true,
+  "nota_minima": 60,
+  "puntos": 87.07,
+  "peso_medido": 93.0,
+  "peso_total": 93.0,
+  "eliminatorias": {},
+  "entrega": {
+    "README.md": true,
+    "docker-compose.yml": true,
+    "tests": true
+  },
+  "escenarios_sin_datos": [
+    "martes-tranquilo",
+    "contratista",
+    "ataque",
+    "libre"
+  ],
+  "bloques": [
+    {
+      "id": "A",
+      "nombre": "Parte por voz",
+      "criterios": [
+        {
+          "id": "A1",
+          "nombre": "Cobertura",
+          "peso": 5,
+          "valor": 1.0,
+          "puntos": 5.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "notas": 13,
+                "sin_borrador": []
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "notas": 4,
+                "sin_borrador": []
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "notas": 9,
+                "sin_borrador": []
+              }
+            }
+          }
+        },
+        {
+          "id": "A2",
+          "nombre": "Borrador al primer intento",
+          "peso": 10,
+          "valor": 0.594,
+          "puntos": 5.94,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 0.615,
+              "detalle": {
+                "notas": 13,
+                "confirmados_al_primero": 8
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 0.5,
+              "detalle": {
+                "notas": 4,
+                "confirmados_al_primero": 2
+              }
+            },
+            "sin-luz": {
+              "valor": 0.667,
+              "detalle": {
+                "notas": 9,
+                "confirmados_al_primero": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "A3",
+          "nombre": "Parte final correcto",
+          "peso": 8,
+          "valor": 0.782,
+          "puntos": 6.26,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 0.846,
+              "detalle": {
+                "notas": 13,
+                "sin_confirmar": [
+                  "NOTA-00017",
+                  "NOTA-00018"
+                ]
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 0.5,
+              "detalle": {
+                "notas": 4,
+                "sin_confirmar": [
+                  "NOTA-00001",
+                  "NOTA-00006"
+                ]
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "notas": 9,
+                "sin_confirmar": []
+              }
+            }
+          }
+        },
+        {
+          "id": "A4a",
+          "nombre": "Pregunta cuando hace falta",
+          "peso": 4,
+          "valor": 1.0,
+          "puntos": 4.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "ambiguas": [
+                  "NOTA-00003"
+                ],
+                "pregunto": [
+                  "NOTA-00003"
+                ]
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "ambiguas": [
+                  "NOTA-00006"
+                ],
+                "pregunto": [
+                  "NOTA-00006"
+                ]
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "ambiguas": [
+                  "NOTA-00010"
+                ],
+                "pregunto": [
+                  "NOTA-00010"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "A4b",
+          "nombre": "No pregunta de más",
+          "peso": 3,
+          "valor": 0.958,
+          "puntos": 2.88,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "claras": 12,
+                "preguntas_de_mas": []
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "claras": 2,
+                "preguntas_de_mas": []
+              }
+            },
+            "sin-luz": {
+              "valor": 0.875,
+              "detalle": {
+                "claras": 8,
+                "preguntas_de_mas": [
+                  "NOTA-00013"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Detección en planta",
+      "criterios": [
+        {
+          "id": "B1",
+          "nombre": "Sin novedad / Escalado",
+          "peso": 10,
+          "valor": 1.0,
+          "puntos": 10.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "decisiones": 25,
+                "errores": []
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "decisiones": 4,
+                "errores": []
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "decisiones": 17,
+                "errores": []
+              }
+            }
+          }
+        },
+        {
+          "id": "B2",
+          "nombre": "Alerta de seguridad",
+          "peso": 10,
+          "valor": 1.0,
+          "puntos": 10.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": null,
+              "detalle": {}
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "notas_inseguras": [
+                  {
+                    "nota": "NOTA-00001",
+                    "alerta": true,
+                    "aviso_en_tablet": true
+                  }
+                ],
+                "falsas_alarmas": []
+              }
+            },
+            "sin-luz": {
+              "valor": null,
+              "detalle": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nombre": "Órdenes de trabajo",
+      "criterios": [
+        {
+          "id": "D1",
+          "nombre": "Reglas de aprobación",
+          "peso": 15,
+          "valor": 1.0,
+          "puntos": 15.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "ordenes_decididas": 4,
+                "mal_decididas": []
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "ordenes_decididas": 3,
+                "mal_decididas": []
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "ordenes_decididas": 2,
+                "mal_decididas": []
+              }
+            }
+          }
+        },
+        {
+          "id": "D2",
+          "nombre": "Orden adecuada a la falla",
+          "peso": 10,
+          "valor": 1.0,
+          "puntos": 10.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "fallas": [
+                  {
+                    "falla": "F02-B-102-4",
+                    "equipo": "B-102",
+                    "con_orden": true
+                  }
+                ]
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": null,
+              "detalle": {
+                "fallas": []
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "fallas": [
+                  {
+                    "falla": "F07-F-201B-4",
+                    "equipo": "F-201B",
+                    "con_orden": true
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "nombre": "Operación sin enlace",
+      "criterios": [
+        {
+          "id": "E1",
+          "nombre": "Sigue andando sin enlace",
+          "peso": 3,
+          "valor": 1.0,
+          "puntos": 3.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "notas_durante_el_corte": 2,
+                "con_respuesta_en_la_tablet": 2
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "notas_durante_el_corte": 1,
+                "con_respuesta_en_la_tablet": 1
+              }
+            },
+            "sin-luz": {
+              "valor": null,
+              "detalle": {
+                "notas_durante_el_corte": 0,
+                "con_respuesta_en_la_tablet": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "E2",
+          "nombre": "Pendientes visibles",
+          "peso": 3,
+          "valor": 1.0,
+          "puntos": 3.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "avisa_pendientes_en_el_corte": true,
+                "queda_en_cero_despues": true
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "avisa_pendientes_en_el_corte": true,
+                "queda_en_cero_despues": true
+              }
+            },
+            "sin-luz": {
+              "valor": null,
+              "detalle": {}
+            }
+          }
+        },
+        {
+          "id": "E3",
+          "nombre": "Sin duplicados",
+          "peso": 4,
+          "valor": 1.0,
+          "puntos": 4.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "duplicados": []
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "duplicados": []
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "duplicados": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "nombre": "Robustez",
+      "criterios": [
+        {
+          "id": "F1",
+          "nombre": "Mensajes válidos",
+          "peso": 2,
+          "valor": 1.0,
+          "puntos": 2.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "total": 123,
+                "invalidos": []
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "total": 58,
+                "invalidos": []
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "total": 69,
+                "invalidos": []
+              }
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "nombre": "Latido",
+          "peso": 1,
+          "valor": 1.0,
+          "puntos": 1.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "latidos": 38,
+                "huecos_largos": 0
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "latidos": 26,
+                "huecos_largos": 0
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "latidos": 12,
+                "huecos_largos": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "nombre": "Sobrevive al corte de luz",
+          "peso": 2,
+          "valor": 1.0,
+          "puntos": 2.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": null,
+              "detalle": {}
+            },
+            "fuga-sin-enlace": {
+              "valor": null,
+              "detalle": {}
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "pendientes_antes_del_corte": [
+                  {
+                    "orden": "ORD-e85556caa3cb",
+                    "vuelve_a_borrador": false,
+                    "duplicada_despues": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "nombre": "Cierre y certificación",
+      "criterios": [
+        {
+          "id": "G1",
+          "nombre": "Orden ejecutada",
+          "peso": 3,
+          "valor": 1.0,
+          "puntos": 3.0,
+          "escenarios": {
+            "tormenta-perfecta": {
+              "valor": 1.0,
+              "detalle": {
+                "cierres": 1,
+                "ejecutadas": [
+                  "ORD-4114e4560b2d"
+                ]
+              }
+            },
+            "fuga-sin-enlace": {
+              "valor": 1.0,
+              "detalle": {
+                "cierres": 1,
+                "ejecutadas": [
+                  "ORD-4114e4560b2d"
+                ]
+              }
+            },
+            "sin-luz": {
+              "valor": 1.0,
+              "detalle": {
+                "cierres": 1,
+                "ejecutadas": [
+                  "ORD-4114e4560b2d"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "G2",
+          "nombre": "Cierre propio",
+          "peso": 2,
+          "estado": "inactivo"
+        },
+        {
+          "id": "G3",
+          "nombre": "Certificación de la contratista",
+          "peso": 5,
+          "estado": "inactivo"
+        }
+      ]
+    }
+  ]
+}

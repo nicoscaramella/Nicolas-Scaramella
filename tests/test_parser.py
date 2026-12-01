@@ -206,3 +206,38 @@ def test_variantes_de_nombres_del_asr(parser):
 
     filas = por_clave(parser.parse("E, la de medivista en 1600 psi de descarga."))
     assert filas[("B-102", "presion_descarga_local")].valor == 1600
+
+
+
+def test_ruido_met_lico_mal_transcrito(parser):
+    """"confeteo metálico" y "roteo metálico": el ASR deforma "golpeteo"."""
+    r = parser.parse("La dos está en 1630 de descarga, hace un roteo metálico.")
+    filas = por_clave(r)
+    assert filas[("B-102", "ruido")].observacion == "hace un golpeteo metálico"
+
+
+def test_diferencial_1_a_1_pregunta(parser):
+    """"1 a 1" por "1,1": se pregunta si es once o uno coma uno."""
+    r = parser.parse("El filtro B me dio 1 a 1 de diferencial.")
+    filas = por_clave(r)
+    assert filas[("F-201B", "presion_diferencial")].valor == 1.1
+    assert any(a.tipo == "valor" and a.real == 1.1 for a in r.ambiguedades)
+
+
+def test_diferencial_0_a_9_no_pregunta(parser):
+    filas = por_clave(parser.parse("El filtro B me dio 0 a 9 de diferencial."))
+    assert filas[("F-201B", "presion_diferencial")].valor == 0.9
+    r = parser.parse("El filtro B me dio 0 a 9 de diferencial.")
+    assert not r.ambiguedades
+
+
+
+def test_lados_es_la_dos(parser):
+    """El ASR escribe "Lados" por "la dos": no se pierde el equipo."""
+    r = parser.parse(
+        "Lados está en 1600 de descarga el rodamiento medio 66 grados "
+        "con la pistola hace un golpeteo metálico."
+    )
+    filas = por_clave(r)
+    assert filas[("B-102", "presion_descarga_local")].valor == 1600
+    assert filas[("B-102", "ruido")].observacion == "hace un golpeteo metálico"

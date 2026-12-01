@@ -151,6 +151,10 @@ python -m sistema.central.cli aprobar ORD-xxxx --quien "Planificador"
 python -m sistema.central.cli rechazar ORD-xxxx --quien "Planificador" --motivo "sin repuesto"
 python -m sistema.central.cli certificar ORD-xxxx --quien "Inspector"
 python -m sistema.central.cli observar ORD-xxxx --quien "Inspector" --motivo "repuesto extra"
+
+# Trazabilidad de la E3: cada paso con modelo, tool, tokens, costo y duración
+python -m sistema.central.cli pasos --nota NOTA-00003
+python -m sistema.central.cli resumen-pasos
 ```
 
 ## Cierre y certificación
@@ -210,7 +214,10 @@ Por cada nota se persiste en PostgreSQL:
 - las órdenes con su estado, su `correlation_id` y su checkpoint (`ordenes`),
 - los cierres con el parte y las diferencias (`cierres`),
 - cada decisión humana con quién y por qué (`decisiones`),
-- los análisis de fotos pendientes de enlace (`vision_pendientes`).
+- los análisis de fotos pendientes de enlace (`vision_pendientes`),
+- cada paso del sistema con modelo, herramienta, argumentos, tokens, costo y
+  duración (`pasos`),
+- las respuestas del RAG cacheadas por pregunta normalizada (`cache_consultas`).
 
 Se conserva durante la corrida y hasta 30 días para auditoría. La política es
 no guardar audios fuera del volumen de la planta y no sacar datos de
@@ -289,6 +296,8 @@ determinista, no el LLM.
 ```text
 src/sistema/
 ├── main.py            orquestador MQTT/tablet/worker
+├── router.py          router explícito tarea → modelo/ubicación/fallback (E3)
+├── registro.py        registro por paso: modelo, tool, tokens, costo y tiempo (E3)
 ├── ruteo.py           dispatcher por tipo de mensaje
 ├── asr.py             faster-whisper local
 ├── numeros.py         números hablados
@@ -396,6 +405,118 @@ docker exec planta-broker-1 mosquitto_sub -t sistema/metricas -C 1
 El consumo se acumula: cada consulta suma una llamada y actualiza el promedio
 de tok/s.
 
+## Entrega 3 · modelos, planta o nube y costos
+
+### Router con escalamiento
+
+La decisión de qué modelo atiende cada tarea está en `src/sistema/router.py`:
+una tabla explícita y determinista, no una decisión del LLM. El camino crítico
+corre **siempre** en la PC de planta; solo la visión usa la nube y tiene
+fallback local.
+
+| Tarea | Modelo preferido | Dónde | Fallback |
+|---|---|---|---|
+| Transcripción | `faster-whisper small` int8 | planta | — |
+| Extracción del parte | parser determinista | planta | — |
+| Interpretación de respuestas | tablet determinista | planta | — |
+| Alerta S1–S4 | reglas en código | planta | — |
+| Análisis de causas | MBP-4 §6 + historial | planta | — |
+| Visión | `nemotron-3-nano-omni` (NVIDIA) | nube | heurística local |
+| Cierre y certificación | parser + CT-SVP-2025 | planta | — |
+| Redactado de consultas RAG | `ministral-3:3b` (Ollama) | host | plantilla citada |
+
+### Corrida oficial
+
+`tormenta-perfecta` + `fuga-sin-enlace` + `sin-luz`: **93,6 / 100**.
+B1, B2, D1, D2, E1, E2, E3, F1, F2, F3 y G1 al 100%; A4a 100%.
+Detalle en [`evaluacion/informe-entrega3.md`](evaluacion/informe-entrega3.md).
+
+### Matriz de capacidades (medida)
+
+Corrida del 1/12 sobre **59 notas de los escenarios** (WAV grabados + verdad de
+campo), el corpus de 71 preguntas y los 12 cierres de ejemplo. Todo dentro del
+contenedor del agente (3,5 CPU / 7 GB, sin GPU). La tabla completa, por tarea y
+con los datasets, está en [`docs/matriz-capacidades.md`](docs/matriz-capacidades.md);
+los datos crudos en `evaluacion/matriz.json`.
+
+| Tarea | n | Acierto | Latencia | Memoria | Costo |
+|---|---:|---:|---:|---:|---:|
+| Transcripción + extracción | 59 notas | 0,73 (80/109 campos) | 2,64 s | 761 MB | USD 0 |
+| Alerta de seguridad | 1 insegura + control | 1,00 (0 falsas) | < 1 ms | — | USD 0 |
+| Interpretación de respuestas | 15 | 1,00 (12/12) | < 1 ms | 761 MB | USD 0 |
+| Análisis de causas | 10 | 1,00 (10/10 fallas) | < 1 ms | 761 MB | USD 0 |
+| Cierre y certificación | 12 | 1,00 (12/12 estados y montos) | 1 ms | 761 MB | USD 0 |
+| Visión NVIDIA | 1 foto | 1,00 (daño detectado, conf. 0,95) | 4,88 s | — | USD 0 con créditos |
+| Retrieval RAG | 71 preguntas | hit@5 0,79 / recall@5 0,66 | — | — | USD 0 |
+
+La transcripción es la única tarea con pérdida apreciable: el ASR local
+confunde palabras de las notas grabadas con voz humana; el parser acierta todos
+los campos que la transcripción conserva.
+
+### Mediciones locales (4.3)
+
+| Medición | Valor |
+|---|---:|
+| Latencia media por nota (descarga + ASR + parser) | 2,64 s |
+| Latencia p95 por nota | 3,61 s |
+| Carga del modelo ASR al arranque | 0,88 s |
+| Memoria pico del proceso | 761 MB |
+| Memoria pico del cgroup del agente | 730 MB (límite 7 GB) |
+| Arranque tras el corte de luz: ASR cargado | 5 s |
+| Arranque tras el corte de luz: "Listo." y primer latido | 1 s / 0 s |
+| Órdenes abiertas recuperadas | sí, con el mismo id y estado |
+
+El corrector espera el primer latido hasta 180 s reales; el arranque medido está
+muy por debajo. Se reproduce con `./scripts/medir_arranque.sh`.
+
+### Costos y presupuesto (4.4)
+
+- **Costo por nota: USD 0.** ASR, parser, alerta, reglas, cierre y
+  certificación son locales.
+- **Costo por orden: USD 0** en el camino crítico. Suma una llamada de visión
+  solo si la orden tiene foto y hay enlace.
+- **Presupuesto para 1.000 notas: USD 0** con los créditos de
+  build.nvidia.com. La sensibilidad con un supuesto del 10 % de escalados con
+  foto: USD 0,10 a 0,001/llamada, USD 1,00 a 0,01/llamada y USD 5,00 a
+  0,05/llamada. `scripts/presupuesto.py --vision-usd 0.01` recalcula.
+
+### Caché y reducción de contexto
+
+- Las consultas RAG se cachean por hash de la pregunta normalizada
+  (`sistema/rag/cache.py`): la segunda vez no se llama al LLM y cuesta 0
+  tokens. Medido con `preguntar.py ... --repetir 3`: 12,7 s la primera
+  (incluye carga del modelo), 0,000 s las dos siguientes, **2/3 hits**.
+  Queda en `cache_consultas`.
+- Al LLM se le pasan solo los 3 fragmentos mejor rankeados (`-k 3`) y
+  `LLM_MAX_TOKENS=200`.
+- El ASR, el parser y la detección no consumen tokens.
+
+### Registro de cada decisión
+
+Cada paso queda en PostgreSQL (`pasos`): tarea, modelo, ubicación,
+herramienta, argumentos, tokens, costo y duración. Se consulta por API o CLI:
+
+```bash
+python -m sistema.central.cli pasos --nota NOTA-00003
+python -m sistema.central.cli resumen-pasos
+```
+
+### Degradación controlada
+
+| Situación | Parte y alerta | Visión | RAG |
+|---|---|---|---|
+| Enlace caído | siguen en planta | queda en cola; heurística local | — |
+| Sin `NVIDIA_API_KEY` | siguen en planta | heurística local + cola | — |
+| Sin Ollama | siguen en planta | — | evidencia citada sin redactar |
+
+### Cómo reproducir la matriz
+
+```bash
+docker compose run --rm \
+  -v "$PWD/../academia2026-tp/datos/audios:/datos_escenarios:ro" \
+  agente python scripts/evaluar_modelos.py --audios /datos_escenarios --vision --rag
+```
+
 ## Variables
 
 Ver `.env.example`. Las principales:
@@ -444,6 +565,16 @@ docker compose run --rm agente python scripts/evaluar_parte.py
 
 # Suite end-to-end: aciertos por campo, latencia por etapa y costo
 docker compose run --rm agente python scripts/evaluar_sistema.py
+
+# Matriz de capacidades de la E3 (acierto, latencia, memoria y costo por tarea)
+docker compose run --rm -v "$PWD/../academia2026-tp/datos/audios:/datos_escenarios:ro" \
+  agente python scripts/evaluar_modelos.py --audios /datos_escenarios --vision
+
+# Presupuesto de 1.000 notas y caché
+docker compose run --rm agente python scripts/presupuesto.py
+
+# Arranque después de un corte de luz (mata y levanta el agente)
+./scripts/medir_arranque.sh
 ```
 
 `evaluar_sistema.py` corre descarga → ASR → parser sobre las notas de

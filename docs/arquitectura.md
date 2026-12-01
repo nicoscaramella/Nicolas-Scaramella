@@ -1,5 +1,26 @@
 # Arquitectura
 
+## Router de modelos (E3)
+
+La decisión de qué modelo atiende cada tarea es una tabla en `router.py`, no una
+decisión del LLM. El camino crítico corre siempre en la PC de planta; solo la
+visión usa la nube y cae a una heurística local sin enlace.
+
+```text
+tarea                     modelo preferido                         ubicación  fallback
+transcripción             faster-whisper small (int8)              planta     —
+extracción del parte      parser determinista                      planta     —
+interpretación            tablet determinista                      planta     —
+alerta S1–S4              reglas en código                         planta     —
+análisis                  MBP-4 §6 + patrones del historial        planta     —
+visión                    nemotron-3-nano-omni (NVIDIA)            nube       heurística local
+cierre / certificación    parser + CT-SVP-2025                     planta     —
+consulta RAG (redactado)  ministral-3:3b (Ollama, opcional)        host       plantilla citada
+```
+
+Cada paso queda en la tabla `pasos` (`registro.medir_paso`) y se consulta con
+`python -m sistema.central.cli pasos --nota NOTA-xxxx` o `GET /api/pasos`.
+
 ## Servicios
 
 ```text
@@ -26,6 +47,8 @@ porque no vive en la PC de planta.
 
 | Módulo | Responsabilidad |
 |---|---|
+| `router.py` | **Router explícito** tarea → modelo/ubicación/fallback (local primero) |
+| `registro.py` | Mide y persiste cada paso: modelo, tool, argumentos, tokens, costo y duración |
 | `asr.py` | `faster-whisper` local, CPU, int8 |
 | `numeros.py` | Números hablados y unidades |
 | `parser.py` | Nota → `FilaParte[]`, nombres, variables y observaciones |
@@ -98,6 +121,9 @@ Postgres y publica; el id es idempotente por equipo + tareas.
 - `vision_pendientes`: fotos cuyo análisis espera el enlace.
 - `outbox`: publicaciones pendientes (para `pendientes_sincronizar`).
 - `rag_chunks`: fragmentos + metadatos + `vector(384)`.
+- `pasos`: registro append-only de cada paso (tarea, modelo, tool, argumentos,
+  tokens, costo, duración) para la trazabilidad de la E3.
+- `cache_consultas`: respuesta cacheada por hash de la pregunta normalizada.
 
 ## Memoria
 

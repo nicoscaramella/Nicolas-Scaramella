@@ -42,8 +42,11 @@ def init_db() -> None:
         settings.database_url,
         min_size=1,
         max_size=4,
+        # Con la base caída (corte de luz) no se puede colgar el camino
+        # crítico esperando una conexión: se falla rápido y el flujo sigue.
+        timeout=5,
         configure=register_vector,
-        kwargs={"row_factory": dict_row},
+        kwargs={"row_factory": dict_row, "connect_timeout": 3},
         open=True,
     )
 
@@ -149,6 +152,41 @@ def init_db() -> None:
                 tokens_salida INT NOT NULL DEFAULT 0,
                 suficiente BOOLEAN NOT NULL DEFAULT FALSE,
                 fallback TEXT,
+                creado TIMESTAMPTZ NOT NULL DEFAULT now()
+            )
+            """
+        )
+        con.execute(
+            """
+            CREATE TABLE IF NOT EXISTS pasos (
+                id SERIAL PRIMARY KEY,
+                tarea TEXT NOT NULL,
+                modelo TEXT,
+                ubicacion TEXT,
+                tool TEXT,
+                argumentos JSONB NOT NULL DEFAULT '{}',
+                tokens_entrada INT NOT NULL DEFAULT 0,
+                tokens_salida INT NOT NULL DEFAULT 0,
+                costo_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+                duracion_s DOUBLE PRECISION,
+                resultado TEXT,
+                nota_id TEXT,
+                orden_id TEXT,
+                correlation_id TEXT,
+                creado TIMESTAMPTZ NOT NULL DEFAULT now()
+            )
+            """
+        )
+        con.execute(
+            "CREATE INDEX IF NOT EXISTS pasos_nota_idx ON pasos (nota_id)"
+        )
+        con.execute(
+            """
+            CREATE TABLE IF NOT EXISTS cache_consultas (
+                clave TEXT PRIMARY KEY,
+                pregunta TEXT NOT NULL,
+                salida JSONB NOT NULL,
+                usos INT NOT NULL DEFAULT 1,
                 creado TIMESTAMPTZ NOT NULL DEFAULT now()
             )
             """
@@ -649,6 +687,130 @@ def consultas_recientes(limite: int = 20) -> list[dict]:
         return con.execute(
             "SELECT * FROM consultas ORDER BY id DESC LIMIT %s", (limite,)
         ).fetchall()
+
+
+# --------------------------------------------------------------------------- pasos
+
+
+def registrar_paso(
+    tarea: str,
+    *,
+    modelo: str | None = None,
+    ubicacion: str | None = None,
+    tool: str | None = None,
+    argumentos: dict | None = None,
+    tokens_entrada: int = 0,
+    tokens_salida: int = 0,
+    costo_usd: float = 0.0,
+    duracion_s: float | None = None,
+    resultado: str | None = None,
+    nota_id: str | None = None,
+    orden_id: str | None = None,
+    correlation_id: str | None = None,
+) -> None:
+    """Registro append-only de un paso del sistema (F · trazabilidad, E3).
+
+    Nunca debe romper el flujo: los llamadores lo envuelven en try/except.
+    """
+    with _pool().connection() as con:
+        con.execute(
+            """
+            INSERT INTO pasos
+                (tarea, modelo, ubicacion, tool, argumentos, tokens_entrada,
+                 tokens_salida, costo_usd, duracion_s, resultado, nota_id,
+                 orden_id, correlation_id)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """,
+            (
+                tarea,
+                modelo,
+                ubicacion,
+                tool,
+                Jsonb(argumentos or {}),
+                int(tokens_entrada),
+                int(tokens_salida),
+                float(costo_usd),
+                duracion_s,
+                resultado,
+                nota_id,
+                orden_id,
+                correlation_id,
+            ),
+        )
+
+
+def pasos_recientes(
+    limite: int = 100, nota_id: str | None = None, tarea: str | None = None
+) -> list[dict]:
+    """Pasos consultables: por nota, por tarea o los últimos N."""
+    condiciones, valores = [], []
+    if nota_id:
+        condiciones.append("nota_id = %s")
+        valores.append(nota_id)
+    if tarea:
+        condiciones.append("tarea = %s")
+        valores.append(tarea)
+    where = f"WHERE {' AND '.join(condiciones)}" if condiciones else ""
+    valores.append(limite)
+    with _pool().connection() as con:
+        return con.execute(
+            f"SELECT * FROM pasos {where} ORDER BY id DESC LIMIT %s", valores
+        ).fetchall()
+
+
+def pasos_resumen() -> list[dict]:
+    """Agregado por tarea: llamadas, tokens, costo y latencia media."""
+    with _pool().connection() as con:
+        return con.execute(
+            """
+            SELECT tarea, count(*) AS llamadas,
+                   sum(tokens_entrada)::int AS tokens_entrada,
+                   sum(tokens_salida)::int AS tokens_salida,
+                   round(sum(costo_usd)::numeric, 6) AS costo_usd,
+                   round(avg(duracion_s)::numeric, 3) AS latencia_media_s
+            FROM pasos GROUP BY tarea ORDER BY tarea
+            """
+        ).fetchall()
+
+
+# --------------------------------------------------------------------------- caché RAG
+
+
+def cache_obtener(clave: str) -> dict | None:
+    """Devuelve la salida cacheada y suma un uso (hit)."""
+    with _pool().connection() as con:
+        fila = con.execute(
+            "SELECT pregunta, salida FROM cache_consultas WHERE clave = %s", (clave,)
+        ).fetchone()
+        if not fila:
+            return None
+        con.execute(
+            "UPDATE cache_consultas SET usos = usos + 1 WHERE clave = %s", (clave,)
+        )
+        salida = dict(fila["salida"])
+        salida["generado_por"] = salida.get("generado_por", "cache") + " (cache)"
+        return salida
+
+
+def cache_guardar(clave: str, pregunta: str, salida: dict) -> None:
+    with _pool().connection() as con:
+        con.execute(
+            """
+            INSERT INTO cache_consultas (clave, pregunta, salida)
+            VALUES (%s, %s, %s)
+            ON CONFLICT (clave) DO UPDATE SET salida = EXCLUDED.salida
+            """,
+            (clave, pregunta, Jsonb(salida)),
+        )
+
+
+def cache_resumen() -> dict:
+    with _pool().connection() as con:
+        fila = con.execute(
+            "SELECT count(*)::int AS entradas, coalesce(sum(usos), 0)::int AS usos "
+            "FROM cache_consultas"
+        ).fetchone()
+        return {"entradas": fila["entradas"], "usos": fila["usos"]}
 
 
 # --------------------------------------------------------------------------- RAG

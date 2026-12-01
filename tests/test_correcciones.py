@@ -21,6 +21,16 @@ def test_correccion_de_valor(parser):
     assert fila["unidad"] == "kg/cm2"
 
 
+def test_correccion_sin_no_en(parser):
+    """"No, la uno estaba en ciento quince kilos": forma corta de campo."""
+    filas = [dict(FILA_PRESION)]
+    texto = "No, la uno estaba en ciento quince kilos"
+    nuevas = aplicar_correcciones(filas, texto, parser)
+    fila = next(f for f in nuevas if f["tag"] == "B-101")
+    assert fila["valor"] == 115
+    assert fila["unidad"] == "kg/cm2"
+
+
 def test_goteo_con_valor_provisorio_se_corrige(parser):
     resultado = parser.parse("La dos gotea por la empaquetadura.")
     fila = next(f for f in resultado.filas() if f["variable"] == "goteo_empaquetadura")
